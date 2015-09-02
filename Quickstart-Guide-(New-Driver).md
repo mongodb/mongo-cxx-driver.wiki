@@ -4,7 +4,7 @@ in a few short minutes.
 ## Prerequisites
 
 1. *nix platform. We have only tested the driver on Linux and OSX.
-2. A modern compiler. We recommend `clang++` 3.4+ or `g++` 4.8+.
+2. A modern compiler. We recommend `clang++` 3.4+ or `g++` 4.9+.
 3. CMake 3.1+. 
 
 ## Build and install the C driver
