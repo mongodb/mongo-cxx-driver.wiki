@@ -13,15 +13,15 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 
 * Install the C driver prerequisites `automake`, `autoconf` and `libtool`. See the C-driver [README](https://github.com/mongodb/mongo-c-driver/blob/master/README.rst) for further instructions if you run into trouble.
 
-* Clone the C driver 1.2 branch. Currently we depend on APIs in the `r1.2` branch, and master is an unstable development branch.
+* Clone the C driver 1.2 branch. Currently we depend on APIs in the C driver master branch, which is an unstable development branch.
 
-`git clone -b r1.2 https://github.com/mongodb/mongo-c-driver`
+`git clone -b master https://github.com/mongodb/mongo-c-driver`
 
-* Build and install the C driver.
+* Build and install the C driver. If you don't need to override the C driver's default install path, you can omit the --prefix argument.
 
 `cd mongo-c-driver`
 
-`./autogen.sh`
+`./autogen.sh [--prefix=CDRIVER-INSTALL-PATH]`
 
 `make && sudo make install`
 
@@ -31,11 +31,11 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 
 `git clone -b master https://github.com/mongodb/mongo-cxx-driver`
 
- * Build the driver.
+ * Build the driver. Note that if you installed the cdriver to a path that is automatically searched by pkgconfig, you can omit the PKG_CONFIG_PATH environment variable.
 
 `cd mongo-cxx-driver/build`
 
-`cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..`
+`[PKG_CONFIG_PATH=CDRIVER_INSTALL_PATH/lib/pkgconfig] cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..`
 
 `sudo make && sudo make install`
 
