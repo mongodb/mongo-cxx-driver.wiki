@@ -4,7 +4,7 @@ Tests for the C++11 driver use [Catch](https://github.com/philsquared/Catch), a 
 
 Each class in the driver has a corresponding file in `src/mongocxx/test`.  Because the new driver wraps [libmongoc](https://github.com/mongodb/mongo-c-driver), we prefer to mock and test the behavior of individual classes rather than test end-to-end behavior of operations against a running mongod.  In other words, these are unit tests rather than integration tests.
 
-We also have integration tests for this driver in `test/collection.cpp'.
+We also have integration tests for this driver in `test/collection.cpp`.
 
 ## Running the existing tests
 
