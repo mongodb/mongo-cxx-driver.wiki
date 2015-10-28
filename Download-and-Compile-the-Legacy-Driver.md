@@ -7,11 +7,10 @@
 - [Compile the Driver](Download-and-Compile-the-Legacy-Driver#compile-the-driver)
   - [SCons options when Compiling the C++ Driver](Download-and-Compile-the-Legacy-Driver#scons-options-when-compiling-the-c-driver)
     - [Targets](Download-and-Compile-the-Legacy-Driver#targets)
-    - [Client Options](Download-and-Compile-the-Legacy-Driver#client-options)
+    - [Client Options](Download-and-Compile-the-Legacy-Driver#client-feature-options)
     - [Path Options](Download-and-Compile-the-Legacy-Driver#path-options)
     - [Build Options](Download-and-Compile-the-Legacy-Driver#build-options)
     - [SCons Options](Download-and-Compile-the-Legacy-Driver#scons-options) 
-    - [Compiler Options](Download-and-Compile-the-Legacy-Driver#compiler-options)
     - [Windows Options](Download-and-Compile-the-Legacy-Driver#windows-options)
     - [Mac OS X Options](Download-and-Compile-the-Legacy-Driver#mac-os-x-options)
     - [Deprecated Options](Download%20and%20Compile#deprecated-options)
@@ -126,6 +125,10 @@ To see the list of all SCons options, run: `scons --help`
 #### SCons Options when Compiling the C++ Driver
 Select options as appropriate for your environment. Please note that some flags may not be available on older versions.
 
+**Important note about C++11/C++14**: The boost libraries do not offer a stable ABI across different versions of the C++ standard. As a result, you must ensure that your application, the C++ driver, and boost are all built with the same language standard. In particular, if you are building the C++ driver with C++11 enabled, you must also build your application with C++11 enabled, and link against a C++11 compiled boost. Note that on most systems, the system or package installed boost distribution is *not* built with C++11, and is therefore incompatible with a C++11 build of the legacy driver.
+
+**Important note about the C++ standard library**: Much like the C++11 issues, it is again critical that all three components (your application, boost, and the C++ driver) be built against the same C++ runtime library. You cannot mix components that have linked against libc++ with those that have linked against libstdc++.
+
 **Important 26compat Note**: If you are using the 26compat branch, the `install-mongoclient` target is only enabled when the `--full` flag is provided. Similarly, you must use the `--use-system-boost` flag when building 26compat.
 
 ##### Targets
@@ -135,14 +138,13 @@ There are several targets you can build, but the most common target for users of
 **Important 26compat Note**: On the 26compat branch, the default argument to `--prefix` is `/usr/local`, so the build will fail unless you either build with `sudo`, or change the install prefix to a directory where you have write permissions.
 
 
-##### Client Options
- - `--prefix=<path>` The directory prefix for the installation directory. Set <path> to the directory where you want the build artifacts (headers and library files) installed. For example, you might set <path> to `/opt/local`, `/usr/local`, or `$HOME/mongo-client-install`.
- - `--ssl` Enables SSL support. You will need a compatible version of the SSL libraries available.
+##### Client Feature Options
+ - `--ssl` Enables SSL support. You will need a compatible version of the SSL libraries available.The default authorization mechanism since MongoDB version 3.0 is [SCRAM-SHA-1](http://docs.mongodb.org/manual/reference/program/mongo/). If you want to use standard MongoDB authentication, you should compile with --ssl option for SCRAM-SHA-1 mechanism support.
  - `--use-sasl-client` Enables SASL, which MongoDB uses for the Kerberos authentication available on MongoDB Enterprise. You will need a compatible version of the SASL implementation libraries available. The Cyrus SASL libraries are what we test with, and are recommended.
  - `--sharedclient` Builds a shared library version of the client driver alongside the static library. If applicable for your application, prefer using the shared client.
- - The default authorization mechanism since MongoDB version 3.0 is [SCRAM-SHA-1](http://docs.mongodb.org/manual/reference/program/mongo/). If you want to use standard MongoDB authentication, you should compile with --ssl option for SCRAM-SHA-1 mechanism support.
 
 ##### Path Options
+ - `--prefix=<path>` The directory prefix for the installation directory. Set <path> to the directory where you want the build artifacts (headers and library files) installed. For example, you might set <path> to `/opt/local`, `/usr/local`, or `$HOME/mongo-client-install`.
  - `--libpath=<path-to-libs>` Specifies path to additional libraries.
  - `--cpppath=<path-to-headers>` Specifies path to additional headers.
  - `--extrapath=<path-to-boost>` Specifies the path to your Boost libraries if they are not in a standard search path for your toolchain.
@@ -150,15 +152,16 @@ There are several targets you can build, but the most common target for users of
    - NOTE: This option is only available on the `legacy` branch at version legacy-0.10.0-pre or later. Prior to legacy-rc1, this option is available under the older `--dllpath` name.
 
 ##### Build Options
+ - `--cc` The compiler to use for C. Use the following syntax: `--cc=<path-to-c-compiler>`
+ - `--cxx` The compiler to use for C++. Use the following syntax: `--cxx=<path-to-c++-compiler>`
  - `--dbg=[on|off]` Enables runtime debugging checks. Defaults to off. Specifying `--dbg=on` implies `--opt=off` unless explicitly overridden with `--opt=on`.
  - `--opt=[on|off]` Enables compile-time optimization. Defaults to on. Can be freely mixed with the values for the `--dbg` flag.
+ - `--c++11=[on|off]` Builds the driver in C++11 mode. Defaults to off. Please see the note above about requirements for using C++11.
+ - `--libc++` Builds the driver against the libc++ C++ runtime library. Please see the note above about requirements for the C++ runtime library.
 
 ##### Scons Options
  - `--cache` Enables caching of object files.
-
-##### Compiler Options
- - `--cc` The compiler to use for C. Use the following syntax: `--cc=<path-to-c-compiler>`
- - `--cxx` The compiler to use for C++. Use the following syntax: `--cxx=<path-to-c++-compiler>`
+ ` `-j N` Compile with N cores.
 
 ##### Windows Options
  - `--dynamic-windows` By default, on Windows, compilation uses `/MT`. Use this flag to compile with `/MD`. Note that `/MD` is required to build the shared client on Windows. Also note that your application compiler flags must match. If you build with `--dbg=on`, `/MTd` or `/MDd` will be used in place of `/MT` or `/MD`, respectively.
