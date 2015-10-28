@@ -24,7 +24,7 @@
 
 ### Testing
 
- - [Testing (legacy)](Testing)
+ - [Testing (C++11 Driver)](Testing-the-C--11-Driver)
 
 ### Documentation
 
