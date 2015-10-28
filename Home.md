@@ -25,6 +25,7 @@ The Legacy MongoDB C++ driver library includes a bson package that implements th
  - [Breaking changes between 26compat and legacy](Breaking changes between 26compat and legacy)
 
 ### Testing
+ - [Testing the new driver](Testing-the-C--11-Driver)
  - [Testing the legacy driver](Testing)
 
 ### Documentation
