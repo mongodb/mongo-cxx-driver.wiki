@@ -51,7 +51,7 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 
 int main(int, char**) {
     mongocxx::instance inst{};
-    mongocxx::client conn{};
+    mongocxx::client conn{mongocxx::uri{}};
 
     bsoncxx::builder::stream::document document{};
 
