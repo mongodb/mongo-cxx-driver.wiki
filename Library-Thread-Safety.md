@@ -25,7 +25,7 @@ std::thread([]() { threadfunc(db1, db1_mtx); threadfunc(db2, db2_mtx); });
 std::thread([]() { threadfunc(db2, db2_mtx); threadfunc(db1, db1_mtx); });
 ```
 
-In the above example, even though the two databases are individually synchronized, they are derived from the same client. There is shared state inside the library that is now being modified without synchronization. The same problem occurs if db2 is a copy of db1.
+In the above example, even though the two databases are individually synchronized, they are derived from the same client. There is shared state inside the library that is now being modified without synchronization. The same problem occurs if `db2` is a copy of `db1`.
 
 ## A better version
 
