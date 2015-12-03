@@ -2,7 +2,7 @@ TLDR: **Always give each thread its own `mongocxx::client`**.
 
 In general each `mongocxx::client` object AND all of its child objects **should be used by a single thread at a time**.
 
-Even if you create multiple child objects from a single `client`, and synchronize them individually, that is unsafe as they will concurrently modify internal structures of the `client`.
+Even if you create multiple child objects from a single `client`, and synchronize them individually, that is unsafe as they will concurrently modify internal structures of the `client`. The same is true if you copy a child object.
 
 ### Never do this
 
@@ -25,7 +25,7 @@ std::thread([]() { threadfunc(db1, db1_mtx); threadfunc(db2, db2_mtx); });
 std::thread([]() { threadfunc(db2, db2_mtx); threadfunc(db1, db1_mtx); });
 ```
 
-In the above example, even though the two databases are individually synchronized, they are derived from the same client. There is shared state inside the library that is now being modified without synchronization.
+In the above example, even though the two databases are individually synchronized, they are derived from the same client. There is shared state inside the library that is now being modified without synchronization. The same problem occurs if db2 is a copy of db1.
 
 ## A better version
 
