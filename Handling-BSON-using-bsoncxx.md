@@ -87,7 +87,7 @@ This method returns a dangling view that should not be used:
 bsoncxx::document::view dangling_view = make_a_dangling_view(); // Warning!!
 ```
 
-Attempting to create a view off of a builder will similarly create a dangerous view object, because the temporary value returned from extract() isn't captured:
+Attempting to create a view off of a builder will similarly create a dangerous view object, because the temporary value returned from `extract()` isn't captured:
 ```
 bsoncxx::builder::stream::document temp_builder{};
 temp_builder << "oh" << "no";
