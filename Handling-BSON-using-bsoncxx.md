@@ -68,13 +68,13 @@ auto cursor2 = collection2.find(query_value.view());
 
 **A note about lifetime**
 
-It is imperative that document::values outlive any views that use them. If the underlying value gets cleaned up, the view will be left with a dangling pointer.  Consider a method that returns a view of a new document:
+It is imperative that `document::value`s outlive any `document::view`s that use them. If the underlying value gets cleaned up, the view will be left with a dangling pointer.  Consider a method that returns a view of a newly-created document:
 ```
 bsoncxx::document::view make_a_dangling_view() {
    bsoncxx::builder::basic::document builder{};
    builder.append(kvp("hello", "world"));
 
-   // This creates a document::value on the stack that will disappear when we return
+   // This creates a document::value on the stack that will disappear when we return.
    bsoncxx::document::value stack_value{builder.extract()};
 
    // We're returning a view of the local value
@@ -84,7 +84,7 @@ bsoncxx::document::view make_a_dangling_view() {
 This method returns a dangling view that should not be used:
 ```
 // This view contains a dangling pointer
-bsoncxx::document::view dangling_view = make_a_dangling_view();
+bsoncxx::document::view dangling_view = make_a_dangling_view(); // Warning!!
 ```
 
 Attempting to create a view off of a builder will similarly create a dangerous view object, because the temporary value returned from extract() isn't captured:
