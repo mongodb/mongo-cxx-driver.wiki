@@ -1,0 +1,95 @@
+The bsoncxx library ships with several classes meant for handling BSON.  This article will explain the differences between these types, as well as how and when to use each.
+
+For more information about the bsoncxx library and example code, see [`/examples/bsoncxx`](https://github.com/mongodb/mongo-cxx-driver/tree/master/examples/bsoncxx).
+
+### Document Builders
+[`bsoncxx::builder::basic::document`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/builder/basic/document.hpp)<br/>
+[`bsoncxx::builder::stream::document`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/builder/stream/document.hpp)
+
+The bsoncxx library offers two different interfaces for building BSON, a basic builder and a stream builder.  The equivalent document types are helper objects for building up BSON from scratch.
+
+**Basic builder**
+```
+using bsoncxx::builder::basic::kvp;
+
+// { "hello" : "world" }
+bsoncxx::builder::basic::document basic_builder{};
+basic_builder.append(kvp("hello", "world"));
+```
+
+**Stream builder**
+```
+// { "hello" : "world" }
+// Option 1 - build over multiple lines
+bsoncxx::builder::stream::document stream_builder{};                                                                                                                                        
+stream_builder << "hello" << "world";
+
+// Option 2 - build in a single line
+auto stream_builder = bsoncxx::builder::stream::document{} << "hello" << "world";
+```
+
+### Owning BSON Documents
+[`bsoncxx::document::value`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/document/value.hpp)
+
+This type represents an actual BSON document, one that owns its buffer of data.  These documents can be constructed from a builder by calling `extract()`:
+```
+bsoncxx::document::value basic_doc{basic_builder.extract()};
+bsoncxx::document::value stream_doc{stream_builder.extract()};
+```
+
+Note that after calling `extract()` the builder is in a moved-from state, and should not be used.
+
+It's possible to create a `bsoncxx::document::value` in a single line using the stream builder interface and the `finalize` token. `finalize` returns a `document::value` from a temporary stream builder:
+```
+// { "finalize" : "is nifty" }
+bsoncxx::document::value one_line = bsoncxx::builder::stream::document{} << "finalize" << "is nifty" << bsoncxx::builder::stream::finalize;
+```
+
+### Non-owning BSON Documents
+[`bsoncxx::document::view`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/document/view.hpp)
+
+This type is a view into an owning `bsoncxx::document::view`.
+```
+bsoncxx::document::view document_view{document_value.view()};
+```
+
+In performance-critical code, passing views around is preferable to using values because we can avoid excess copying. Also, passing a view into a document allows us to use the document multiple times:
+```
+// { "copies" : { "$gt" : 100 } }
+auto query_value = document{} << "copies" << open_document << "$gt" << 100 << close_document << finalize;
+
+// Run the same query across different collections
+auto collection1 = db["science_fiction"];
+auto cursor1 = collection1.find(query_value.view());
+
+auto collection2 = db["cookbooks"];
+auto cursor2 = collection2.find(query_value.view());
+```
+
+**A note about lifetime**
+
+It is imperative that document::values outlive any views that use them. If the underlying value gets cleaned up, the view will be left with a dangling pointer.  Consider a method that returns a view of a new document:
+```
+bsoncxx::document::view make_a_dangling_view() {
+   bsoncxx::builder::basic::document builder{};
+   builder.append(kvp("hello", "world"));
+
+   // This creates a document::value on the stack that will disappear when we return
+   bsoncxx::document::value stack_value{builder.extract()};
+
+   // We're returning a view of the local value
+   return stack_value.view(); // Bad!!
+}
+```
+This method returns a dangling view that should not be used:
+```
+// This view contains a dangling pointer
+bsoncxx::document::view dangling_view = make_a_dangling_view();
+```
+
+Attempting to create a view off of a builder will similarly create a dangerous view object, because the temporary value returned from extract() isn't captured:
+```
+bsoncxx::builder::stream::document temp_builder{};
+temp_builder << "oh" << "no";
+bsoncxx::document::view dangling_view = temp_builder.extract().view(); // Bad!!
+```
