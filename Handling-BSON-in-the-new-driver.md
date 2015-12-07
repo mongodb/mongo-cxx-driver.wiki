@@ -1,4 +1,4 @@
-The bsoncxx library ships with several classes meant for handling BSON.  This article will explain the differences between these types, as well as how and when to use each.
+The C++11 driver ships with a new library, bsoncxx.  This article will go over some of the different types in this library, and how and when to use each.
 
 For more information about the bsoncxx library and example code, see [`/examples/bsoncxx`](https://github.com/mongodb/mongo-cxx-driver/tree/master/examples/bsoncxx).
 
