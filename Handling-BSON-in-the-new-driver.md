@@ -117,7 +117,7 @@ There is an analogous method, [from_json()](https://github.com/mongodb/mongo-cxx
 
 ## Getting Fields out of BSON Documents
 
-The [] operator reaches into a BSON document to retrieve values:
+The [ ] operator reaches into a BSON document to retrieve values:
 ```
 // doc_view = { "store" : "Key Foods", "fruits" : [ "apple", "banana" ] }
 auto store = doc_view["store"];
