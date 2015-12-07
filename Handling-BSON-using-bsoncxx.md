@@ -53,7 +53,7 @@ This type is a view into an owning `bsoncxx::document::value`.
 bsoncxx::document::view document_view{document_value.view()};
 ```
 
-In performance-critical code, passing views around is preferable to using values because we can avoid excess copying. Also, passing a view into a document allows us to use the document multiple times:
+In performance-critical code, passing views around is preferable to using values because we can avoid excess copying. Also, passing a view of a document allows us to use the document multiple times:
 ```
 // { "copies" : { "$gt" : 100 } }
 auto query_value = document{} << "copies" << open_document << "$gt" << 100 << close_document << finalize;
