@@ -28,7 +28,7 @@ stream_builder << "hello" << "world";
 auto stream_builder = bsoncxx::builder::stream::document{} << "hello" << "world";
 ```
 
-### Owning BSON Documents
+### Owning BSON Documents (values)
 [`bsoncxx::document::value`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/document/value.hpp)
 
 This type represents an actual BSON document, one that owns its buffer of data.  These documents can be constructed from a builder by calling `extract()`:
@@ -45,10 +45,10 @@ It's possible to create a `bsoncxx::document::value` in a single line using the 
 bsoncxx::document::value one_line = bsoncxx::builder::stream::document{} << "finalize" << "is nifty" << bsoncxx::builder::stream::finalize;
 ```
 
-### Non-owning BSON Documents
+### Non-owning BSON Documents (views)
 [`bsoncxx::document::view`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/document/view.hpp)
 
-This type is a view into an owning `bsoncxx::document::view`.
+This type is a view into an owning `bsoncxx::document::value`.
 ```
 bsoncxx::document::view document_view{document_value.view()};
 ```
