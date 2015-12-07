@@ -105,7 +105,7 @@ bsoncxx::document::view dangling_view = temp_builder.extract().view(); // Bad!!
 
 ## Printing BSON documents
 
-[bsoncxx::to_json()](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L28-L36)
+[`bsoncxx::to_json()`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L28-L36)
 
 The bsoncxx library comes with a convenience method to convert BSON documents to strings for easy inspection:
 ```
