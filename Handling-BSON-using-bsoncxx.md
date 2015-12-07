@@ -68,7 +68,7 @@ auto collection2 = db["cookbooks"];
 auto cursor2 = collection2.find(query_value.view());
 ```
 
-**A note about lifetime**
+## BSON Document Lifetime
 
 It is imperative that `document::value`s outlive any `document::view`s that use them. If the underlying value gets cleaned up, the view will be left with a dangling pointer.  Consider a method that returns a view of a newly-created document:
 ```
