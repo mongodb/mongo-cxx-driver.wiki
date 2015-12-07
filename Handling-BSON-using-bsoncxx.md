@@ -55,6 +55,11 @@ This type is a view into an owning `bsoncxx::document::value`.
 bsoncxx::document::view document_view{document_value.view()};
 ```
 
+A `document::value` also implicitly converts to a `document::view`:
+```
+bsoncxx::document::view document_view{document_value};
+```
+
 In performance-critical code, passing views around is preferable to using values because we can avoid excess copying. Also, passing a view of a document allows us to use the document multiple times:
 ```
 // { "copies" : { "$gt" : 100 } }
@@ -95,3 +100,15 @@ bsoncxx::builder::stream::document temp_builder{};
 temp_builder << "oh" << "no";
 bsoncxx::document::view dangling_view = temp_builder.extract().view(); // Bad!!
 ```
+
+## Printing BSON documents
+
+[bsoncxx::to_json()](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L28-L36)
+
+The bsoncxx library comes with a convenience method to convert BSON documents to strings for easy inspection:
+```
+bsoncxx::document::value = document{} << "I am" << "a BSON document" << finalize;
+std::cout << bsoncxx::to_json(doc.view()) << std::endl;
+```
+
+There is an analogous method, [from_json()](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L60-L68), to build document::values out of existing JSON strings.
