@@ -1,8 +1,14 @@
-The C++11 driver ships with a new library, bsoncxx.  This article will go over some of the different types in this library, and how and when to use each.
+The C++11 driver ships with a new library, bsoncxx.  This article will go over some of the different types in this library, and how and when to use each.  For more information and example code, see our [examples](https://github.com/mongodb/mongo-cxx-driver/tree/master/examples/bsoncxx).
 
-For more information about the bsoncxx library and example code, see [`/examples/bsoncxx`](https://github.com/mongodb/mongo-cxx-driver/tree/master/examples/bsoncxx).
+1. [Document Builders](#builders)<br/>
+2. [Owning BSON Documents (values)](#value)<br/>
+3. [Non-owning BSON Documents (views)](#view)<br/>
+4. [BSON Document Lifetime](#lifetime)<br/>
+5. [Printing BSON Documents](#print)<br/>
+6. [Getting Fields out of BSON Documents](#fields)<br/>
 
-### Document Builders
+
+### <a name="builders">Document Builders</a>
 [`bsoncxx::builder::basic::document`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/builder/basic/document.hpp)<br/>
 [`bsoncxx::builder::stream::document`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/builder/stream/document.hpp)
 
@@ -32,7 +38,7 @@ More advanced uses of the stream builder are shown in [this example](https://git
 
 The code above, for either interface, produces builder documents, which are not yet BSON documents.  The builder documents will need to be converted to fully-fledged BSON documents to be used.
 
-### Owning BSON Documents (values)
+### <a name="value">Owning BSON Documents (values)</a>
 [`bsoncxx::document::value`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/document/value.hpp)
 
 This type represents an actual BSON document, one that owns its buffer of data.  These documents can be constructed from a builder by calling `extract()`:
@@ -49,7 +55,7 @@ It's possible to create a `bsoncxx::document::value` in a single line using the 
 bsoncxx::document::value one_line = bsoncxx::builder::stream::document{} << "finalize" << "is nifty" << bsoncxx::builder::stream::finalize;
 ```
 
-### Non-owning BSON Documents (views)
+### <a name="view">Non-owning BSON Documents (views)</a>
 [`bsoncxx::document::view`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/document/view.hpp)
 
 This type is a view into an owning `bsoncxx::document::value`.
@@ -75,7 +81,7 @@ auto collection2 = db["cookbooks"];
 auto cursor2 = collection2.find(query_value.view());
 ```
 
-## BSON Document Lifetime
+### <a name="lifetime">BSON Document Lifetime</a>
 
 It is imperative that `document::value`s outlive any `document::view`s that use them. If the underlying value gets cleaned up, the view will be left with a dangling pointer.  Consider a method that returns a view of a newly-created document:
 ```
@@ -103,7 +109,7 @@ temp_builder << "oh" << "no";
 bsoncxx::document::view dangling_view = temp_builder.extract().view(); // Bad!!
 ```
 
-## Printing BSON Documents
+### <a name="print">Printing BSON Documents</a>
 
 [`bsoncxx::to_json()`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L28-L36)
 
@@ -115,7 +121,7 @@ std::cout << bsoncxx::to_json(doc.view()) << std::endl;
 
 There is an analogous method, [from_json()](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L60-L68), to build document::values out of existing JSON strings.
 
-## Getting Fields out of BSON Documents
+### <a name="fields">Getting Fields out of BSON Documents</a>
 
 The [ ] operator reaches into a BSON document to retrieve values:
 ```
