@@ -115,7 +115,7 @@ std::cout << bsoncxx::to_json(doc.view()) << std::endl;
 
 There is an analogous method, [from_json()](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L60-L68), to build document::values out of existing JSON strings.
 
-## Getting Fields out of BSON
+## Getting Fields out of BSON Documents
 
 The [] operator reaches into a BSON document to retrieve values:
 ```
