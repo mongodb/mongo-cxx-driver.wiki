@@ -127,7 +127,7 @@ This returns a `bsoncxx::document::element`, which holds the actual desired valu
 ```
 document::element store_ele{doc_view["store"]};
 if (store_ele) {
-    // this block will execute if ele was actually found
+    // this block will only execute if "store" was found in the document
     std::cout << "Examining inventory at " << to_json(store_ele.get_value()) << std::endl;
 }
 ```
