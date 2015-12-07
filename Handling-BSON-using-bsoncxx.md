@@ -21,7 +21,7 @@ basic_builder.append(kvp("hello", "world"));
 ```
 // { "hello" : "world" }
 // Option 1 - build over multiple lines
-bsoncxx::builder::stream::document stream_builder{};                                                                                                                                        
+bsoncxx::builder::stream::document stream_builder{};
 stream_builder << "hello" << "world";
 
 // Option 2 - build in a single line
