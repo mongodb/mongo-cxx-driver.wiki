@@ -103,7 +103,7 @@ temp_builder << "oh" << "no";
 bsoncxx::document::view dangling_view = temp_builder.extract().view(); // Bad!!
 ```
 
-## Printing BSON documents
+## Printing BSON Documents
 
 [`bsoncxx::to_json()`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L28-L36)
 
@@ -114,3 +114,22 @@ std::cout << bsoncxx::to_json(doc.view()) << std::endl;
 ```
 
 There is an analogous method, [from_json()](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/json.hpp#L60-L68), to build document::values out of existing JSON strings.
+
+## Getting Fields out of BSON
+
+The [] operator reaches into a BSON document to retrieve values:
+```
+// doc_view = { "store" : "Key Foods", "fruits" : [ "apple", "banana" ] }
+auto store = doc_view["store"];
+auto first_fruit = doc_view["fruits"][0];
+```
+This returns a `bsoncxx::document::element`, which holds the actual desired value:
+```
+document::element store_ele{doc_view["store"]};
+if (store_ele) {
+    // this block will execute if ele was actually found
+    std::cout << "Examining inventory at " << to_json(store_ele.get_value()) << std::endl;
+}
+```
+
+This feature is shown in more detail in [this example](https://github.com/mongodb/mongo-cxx-driver/blob/master/examples/bsoncxx/getting_values.cpp) and [this example](https://github.com/mongodb/mongo-cxx-driver/blob/master/examples/bsoncxx/view_and_value.cpp).
