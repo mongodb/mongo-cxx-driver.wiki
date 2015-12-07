@@ -16,6 +16,7 @@ using bsoncxx::builder::basic::kvp;
 bsoncxx::builder::basic::document basic_builder{};
 basic_builder.append(kvp("hello", "world"));
 ```
+More advanced uses of the basic builder are shown in [this example](https://github.com/mongodb/mongo-cxx-driver/blob/master/examples/bsoncxx/builder_basic.cpp).
 
 **Stream builder**
 ```
@@ -27,6 +28,7 @@ stream_builder << "hello" << "world";
 // Option 2 - build in a single line
 auto stream_builder = bsoncxx::builder::stream::document{} << "hello" << "world";
 ```
+More advanced uses of the stream builder are shown in [this example](https://github.com/mongodb/mongo-cxx-driver/blob/master/examples/bsoncxx/builder_stream.cpp).
 
 The code above produces builder documents, which are not yet BSON documents.  The builder documents will need to be converted to fully-fledged BSON documents to be used.
 
