@@ -28,6 +28,8 @@ stream_builder << "hello" << "world";
 auto stream_builder = bsoncxx::builder::stream::document{} << "hello" << "world";
 ```
 
+The code above produces builder documents, which are not yet BSON documents.  The builder documents will need to be converted to fully-fledged BSON documents to be used.
+
 ### Owning BSON Documents (values)
 [`bsoncxx::document::value`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/document/value.hpp)
 
