@@ -6,7 +6,7 @@ For more information about the bsoncxx library and example code, see [`/examples
 [`bsoncxx::builder::basic::document`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/builder/basic/document.hpp)<br/>
 [`bsoncxx::builder::stream::document`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/bsoncxx/builder/stream/document.hpp)
 
-The bsoncxx library offers two different interfaces for building BSON, a basic builder and a stream builder.  The equivalent document types are helper objects for building up BSON from scratch.
+The bsoncxx library offers two different interfaces for building BSON, a basic builder and a stream-based builder.  Both equivalent builder document types are helper objects for building up BSON from scratch.  Either interface will provide the same results, the choice of which to use is entirely aesthetic.
 
 **Basic builder**
 ```
