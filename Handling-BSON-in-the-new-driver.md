@@ -102,7 +102,7 @@ db.run_command(ismaster.view());
 db.run_command(std::move(ismaster));
 ```
 
-You shouldn't need to create view_or_value types in order to use the driver.  They are offered as a convenience method to allow driver methods to take documents in either an owning or non-owning way.
+You shouldn't need to create view_or_value types directly in order to use the driver.  They are offered as a convenience method to allow driver methods to take documents in either an owning or non-owning way.
 
 ### <a name="lifetime">BSON Document Lifetime</a>
 
