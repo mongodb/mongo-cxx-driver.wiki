@@ -3,9 +3,10 @@ The C++11 driver ships with a new library, bsoncxx.  This article will go over s
 1. [Document Builders](#builders)<br/>
 2. [Owning BSON Documents (values)](#value)<br/>
 3. [Non-owning BSON Documents (views)](#view)<br/>
-4. [BSON Document Lifetime](#lifetime)<br/>
-5. [Printing BSON Documents](#print)<br/>
-6. [Getting Fields out of BSON Documents](#fields)<br/>
+4. [Optionally-owning BSON Documents (view_or_value)(#view_or_value)<br/>
+5. [BSON Document Lifetime](#lifetime)<br/>
+6. [Printing BSON Documents](#print)<br/>
+7. [Getting Fields out of BSON Documents](#fields)<br/>
 
 
 ### <a name="builders">Document Builders</a>
@@ -80,6 +81,28 @@ auto cursor1 = collection1.find(query_value.view());
 auto collection2 = db["cookbooks"];
 auto cursor2 = collection2.find(query_value.view());
 ```
+
+### <a name="view_or_value">Optionally-owning BSON Documents (view_or_value)</a>
+
+Many driver methods take a document::view_or_value parameter, for example, [`run_command`](https://github.com/mongodb/mongo-cxx-driver/blob/master/src/mongocxx/database.hpp#L83-L92):
+
+```
+bsoncxx::document::value run_command(bsoncxx::document::view_or_value command);
+```
+
+Such methods can take either a `document::view` or a `document::value`. If a `document::view` is passed in, it must be passed by r-value reference, so ownership of the document is transferred to the method.
+
+```
+document::value ismaster = document{} << "ismaster" << 1 << finalize;
+
+// You can pass a document::view into run_command()
+db.run_command(ismaster.view());
+
+// Or you can move in a document::value
+db.run_command(std::move(ismaster));
+```
+
+You shouldn't need to create view_or_value types in order to use the driver.  They are offered as a convenience method to allow driver methods to take documents in either an owning or non-owning way.
 
 ### <a name="lifetime">BSON Document Lifetime</a>
 
