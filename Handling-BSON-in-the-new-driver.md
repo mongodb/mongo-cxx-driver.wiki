@@ -3,7 +3,7 @@ The C++11 driver ships with a new library, bsoncxx.  This article will go over s
 1. [Document Builders](#builders)<br/>
 2. [Owning BSON Documents (values)](#value)<br/>
 3. [Non-owning BSON Documents (views)](#view)<br/>
-4. [Optionally-owning BSON Documents (view_or_value)(#view_or_value)<br/>
+4. [Optionally-owning BSON Documents(view_or_value)](#view_or_value)<br/>
 5. [BSON Document Lifetime](#lifetime)<br/>
 6. [Printing BSON Documents](#print)<br/>
 7. [Getting Fields out of BSON Documents](#fields)<br/>
