@@ -4,7 +4,7 @@
 ## New Driver Docs
 
 - [Quickstart Guide](Quickstart-Guide-(New-Driver))
-- [Handling BSON in the C++11 Driver](Handling-BSON-in-the-new-driver)
+- [Handling BSON](Handling-BSON-in-the-new-driver)
 - [Library Thread Safety](Library-Thread-Safety)
 - [Versioning](C---Driver-Versioning-Scheme)
 - [API Documentation](http://mongodb.github.io/mongo-cxx-driver/)
