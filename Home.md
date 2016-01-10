@@ -1,4 +1,4 @@
-## (New) Driver Documentation
+## C++11 Driver Documentation
 
 *Note: the new driver, which is still in development, can be found in the [master branch](https://github.com/mongodb/mongo-cxx-driver/tree/master).*
 
