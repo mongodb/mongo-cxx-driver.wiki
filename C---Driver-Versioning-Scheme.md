@@ -9,12 +9,12 @@
                                                                                                                                                                                                                   
 * Both bsoncxx and mongocxx both have a single scalar ABI version.                                                                                                                                             
 * Only bump ABI version on **incompatible** ABI change (not for ABI additions).                                                                                                                                   
-* **We stay on ABI version 0 (without bumping for incompatible changes) until ABI is stable.**
+* **We stay on ABI version _noabi (without bumping for incompatible changes) until ABI is stable.**
                                                                                                                                                                                                                   
 ## Parallel Header Installation                                                                                                                                                                                   
                                                                                                                                                                                                                   
-* For mongocxx, install all headers to `$PREFIX/mongocxx/v$MAJOR.$MINOR/`.                                                                                                                                        
-* For bsoncxx, install all headers to `$PREFIX/bsoncxx/v$MAJOR.$MINOR/`.                                                                                                                                          
+* For mongocxx, install all headers to `$PREFIX/mongocxx/v$ABI/`.                                                                                                                                        
+* For bsoncxx, install all headers to `$PREFIX/bsoncxx/v$ABI/`.                                                                                                                                          
 * We install a pkg-config file to shield consumers from this complexity.                                                                                                                                          
                                                                                                                                                                                                                   
 ## Sonames and symlinks                                                                                                                                                                                           
