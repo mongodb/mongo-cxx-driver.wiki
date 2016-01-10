@@ -14,7 +14,7 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 * Install the C driver prerequisites `automake`, `autoconf` and `libtool`. See the C-driver [README](https://github.com/mongodb/mongo-c-driver/blob/master/README.rst) for further instructions if you run into trouble.
 
 * Clone the C driver 1.3 branch.
-`git clone -b 1.3 https://github.com/mongodb/mongo-c-driver`
+`git clone -b r1.3 https://github.com/mongodb/mongo-c-driver`
 
 * Build and install the C driver. If you don't need to override the C driver's default install path, you can omit the --prefix argument.
 
