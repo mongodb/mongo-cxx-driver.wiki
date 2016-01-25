@@ -3,9 +3,10 @@ in a few short minutes.
 
 ## Prerequisites
 
-1. *nix platform. We have only tested the driver on Linux and OSX.
-2. A modern compiler. We recommend `clang++` 3.4+ or `g++` 4.9+.
-3. CMake 3.1+. 
+1. Windows or any standard 'nix platform.
+2. A modern compiler. We require Clang 3.5+, Apple Clang 5.1+, GCC 4.8.2+, or VC2015 Update 1+.
+3. CMake 3.2+. 
+4. The MongoDB C driver version 1.3.1+.
 
 ## Build and install the C driver
 
@@ -13,7 +14,7 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 
 * Install the C driver prerequisites `automake`, `autoconf` and `libtool`. See the C-driver [README](https://github.com/mongodb/mongo-c-driver/blob/master/README.rst) for further instructions if you run into trouble.
 
-* Clone the C driver 1.3 branch.
+* Clone the C driver 1.3 branch (or any newer branch).
 `git clone -b r1.3 https://github.com/mongodb/mongo-c-driver`
 
 * Build and install the C driver. If you don't need to override the C driver's default install path, you can omit the --prefix argument.
