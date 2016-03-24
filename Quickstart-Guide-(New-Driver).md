@@ -26,13 +26,13 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 ## Build and install the C++ driver
 
  * Clone the repository, and check out the latest stable release
-   - `git clone -b master https://github.com/mongodb/mongo-cxx-driver`
-   - `git checkout r3.0.0`
+    - `git clone -b master https://github.com/mongodb/mongo-cxx-driver`
+    - `git checkout r3.0.0`
 
  * Build the driver. Note that if you installed the cdriver to a path that is automatically searched by pkgconfig, you can omit the PKG_CONFIG_PATH environment variable.
- - `cd mongo-cxx-driver/build`
- - `[PKG_CONFIG_PATH=CDRIVER_INSTALL_PATH/lib/pkgconfig] cmake -DCMAKE_BUILD_TYPE=Release [-DCMAKE_INSTALL_PREFIX=CDRIVER-INSTALL-PATH] ..`
- - `make && sudo make install`
+   - `cd mongo-cxx-driver/build`
+   - `[PKG_CONFIG_PATH=CDRIVER_INSTALL_PATH/lib/pkgconfig] cmake -DCMAKE_BUILD_TYPE=Release [-DCMAKE_INSTALL_PREFIX=CDRIVER-INSTALL-PATH] ..`
+   - `make && sudo make install`
 
  * Fire up your editor and copy in this code to a file called `hellomongo.cpp`:
 ```c++
