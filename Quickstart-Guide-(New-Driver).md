@@ -15,7 +15,8 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 * Install the C driver prerequisites `automake`, `autoconf` and `libtool`. See the C-driver [README](https://github.com/mongodb/mongo-c-driver/blob/master/README.rst) for further instructions if you run into trouble.
 
 * Clone the C driver 1.3 branch (or any newer branch).
-`git clone -b r1.3 https://github.com/mongodb/mongo-c-driver`
+- `git clone https://github.com/mongodb/mongo-c-driver`
+- `git checkout 1.3.4`
 
 * Build and install the C driver. If you don't need to override the C driver's default install path, you can omit the --prefix argument.
 
@@ -29,7 +30,8 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 
  * Clone the repository.
 
-`git clone -b master https://github.com/mongodb/mongo-cxx-driver`
+- `git clone -b master https://github.com/mongodb/mongo-cxx-driver`
+- `git checkout r3.0.0`
 
  * Build the driver. Note that if you installed the cdriver to a path that is automatically searched by pkgconfig, you can omit the PKG_CONFIG_PATH environment variable.
 
