@@ -20,7 +20,7 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 
 * Build and install the C driver. If you don't need to override the C driver's default install path, you can omit the --prefix argument.
  - `cd mongo-c-driver`
- - `./autogen.sh [--prefix=CDRIVER-INSTALL-PATH]`
+ - `./autogen.sh [--prefix=CDRIVER-INSTALL-PATH] [--with-libbson=bundled] [--enable-ssl] [--enable-sasl] ...` 
  - `make && sudo make install`
 
 ## Build and install the C++ driver
