@@ -31,7 +31,7 @@ The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [Mongo
 
  * Build the driver. Note that if you installed the cdriver to a path that is automatically searched by pkgconfig, you can omit the PKG_CONFIG_PATH environment variable.
  - `cd mongo-cxx-driver/build`
- - `[PKG_CONFIG_PATH=CDRIVER_INSTALL_PATH/lib/pkgconfig] cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..`
+ - `[PKG_CONFIG_PATH=CDRIVER_INSTALL_PATH/lib/pkgconfig] cmake -DCMAKE_BUILD_TYPE=Release [-DCMAKE_INSTALL_PREFIX=CDRIVER-INSTALL-PATH] ..`
  - `make && sudo make install`
 
  * Fire up your editor and copy in this code to a file called `hellomongo.cpp`:
@@ -64,6 +64,6 @@ int main(int, char**) {
 
 You can compile with:
 
-`c++ --std=c++11 hellomongo.cpp -o hellomongo $(pkg-config --cflags --libs libmongocxx)`
+[PKG_CONFIG_PATH=CDRIVER_INSTALL_PATH/lib/pkgconfig] `c++ --std=c++11 hellomongo.cpp -o hellomongo $(pkg-config --cflags --libs libmongocxx)`
  
 
