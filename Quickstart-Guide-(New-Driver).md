@@ -62,8 +62,7 @@ int main(int, char**) {
 }
 ```
 
-You can compile with:
-
-[PKG_CONFIG_PATH=CDRIVER_INSTALL_PATH/lib/pkgconfig] `c++ --std=c++11 hellomongo.cpp -o hellomongo $(pkg-config --cflags --libs libmongocxx)`
+* You can compile with:
+- `[PKG_CONFIG_PATH=CDRIVER_INSTALL_PATH/lib/pkgconfig] c++ --std=c++11 hellomongo.cpp -o hellomongo $(pkg-config --cflags --libs libmongocxx)`
  
 
