@@ -10,18 +10,9 @@ in a few short minutes.
 
 ## Build and install the C driver
 
-The C++ driver uses [libbson](https://github.com/mongodb/libbson) and the [MongoDB C driver](https://github.com/mongodb/mongo-c-driver) internally. The C driver will install libbson if it isn't already present.
+The C++ driver uses [libbson](https://api.mongodb.com/libbson/current/) and the [MongoDB C driver](https://api.mongodb.com/c/current/) internally. The C driver will install libbson if it isn't already present.
 
-* Install the C driver prerequisites `automake`, `autoconf` and `libtool`. See the C-driver [README](https://github.com/mongodb/mongo-c-driver/blob/master/README.rst) for further instructions if you run into trouble.
-
-* Clone the C driver and check out the latest stable 1.3.x release:
-   - `git clone https://github.com/mongodb/mongo-c-driver
-   - `git checkout 1.3.4`
-
-* Build and install the C driver. If you don't need to override the C driver's default install path, you can omit the --prefix argument:
-   - `cd mongo-c-driver`
-   - `./autogen.sh [--prefix=CDRIVER-INSTALL-PATH] [--with-libbson=bundled] [--enable-ssl] [--enable-sasl] ...`
-   - `make && sudo make install`
+Build the C driver according to [the install instructions](https://api.mongodb.com/c/current/installing.html#unix-build). Follow the section "Building From a Release Tarball".
 
 ## Build and install the C++ driver
 
