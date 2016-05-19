@@ -6,13 +6,13 @@ in a few short minutes.
 1. Windows or any standard 'nix platform.
 2. A modern compiler. We require Clang 3.5+, Apple Clang 5.1+, GCC 4.8.2+, or VC2015 Update 1+.
 3. CMake 3.2+. 
-4. The MongoDB C driver version 1.3.1+.
+4. The MongoDB C driver version 1.3.5+.
 
 ## Build and install the C driver
 
-The C++ driver uses [libbson](https://api.mongodb.com/libbson/current/) and the [MongoDB C driver](https://api.mongodb.com/c/current/) internally. The C driver will install libbson if it isn't already present.
+The C++ driver uses [libbson](https://api.mongodb.com/libbson/current/) and the [MongoDB C driver](https://api.mongodb.com/c/current/) internally. If you don't already have a new enough version of the C driver and libbson installed, then you need to build them.
 
-Build the C driver according to [the install instructions](https://api.mongodb.com/c/current/installing.html#unix-build). Follow the section "Building From a Release Tarball".
+Build the C driver according to [the section "Building From a Release Tarball" in the install instructions](https://api.mongodb.com/c/current/installing.html#unix-build). The C driver installs libbson if necessary.
 
 ## Build and install the C++ driver
 
