@@ -7,12 +7,25 @@ in a few short minutes.
 2. A modern compiler. We require Clang 3.5+, Apple Clang 5.1+, GCC 4.8.2+, or VC2015 Update 1+.
 3. CMake 3.2+. 
 4. The MongoDB C driver version 1.3.5+.
+5. On Windows, boost 1.56+.
 
 ## Build and install the C driver
 
 The C++ driver uses [libbson](https://api.mongodb.com/libbson/current/) and the [MongoDB C driver](https://api.mongodb.com/c/current/) internally. If you don't already have a new enough version of the C driver and libbson installed, then you need to build them.
 
 Build the C driver according to [the section "Building From a Release Tarball" in the install instructions](https://api.mongodb.com/c/current/installing.html#unix-build). The C driver installs libbson if necessary.
+
+## Decide on a source of polyfills for optional and string_view.
+
+The bsoncxx library (and the mongocxx library built above it) makes heavy use of optional<T> and string_view types, but does not define its own version. Instead, a provider for these types is selected when running CMake. There are three options:
+
+ * MNMLSTC/core: Selected with `-DBSONCXX_POLY_USE_MNMLSTC`. This is the default on non-Windows platforms, and vendors a header only installation of MNMLSTC/core into the bsoncxx library installation.
+ * Boost: Selected with `-DBSONCXX_POLY_USE_BOOST`. This is the default on Windows platforms, and is currently the only option if you are using MSVC, since MSVC cannot (currently?) compile MNMLSTC/core and does not offer the experimental namespaced versions of these types.
+ * `std::experimental`: If your toolchain's standard library provides optional and string_view in the namespace `std::experimental` you can use those types by building with `-DBSONCXX_POLY_USE_STD_EXPERIMENTAL`. The implications of using experimental objects in your library should be clear. 
+
+Most users should be fine sticking with the default choice on their platform. However, if you have an existing application which already makes heavy use of one of the above libraries, it may make sense to build the C++ driver against the same library, so that the application and the MongoDB C++ driver share a common definition of `optional` and `string_view`.
+
+Note that changing the backing library for the bsoncxx polyfills will result in a library with different mangled names and type signatures, so they will not be binary compatible. In the future we will be adding the necessary logic to the build system so that the choice of polyfill is reflected in things like the ABI name, header install path, etc.
 
 ## Build and install the C++ driver
 
