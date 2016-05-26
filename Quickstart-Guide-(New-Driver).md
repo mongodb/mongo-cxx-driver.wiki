@@ -15,7 +15,7 @@ The C++ driver uses [libbson](https://api.mongodb.com/libbson/current/) and the 
 
 Build the C driver according to [the section "Building From a Release Tarball" in the install instructions](https://api.mongodb.com/c/current/installing.html#unix-build). The C driver installs libbson if necessary.
 
-## Decide on a source of polyfills for optional and string_view.
+## Decide on a source of polyfills for `bsoncxx::stdx::optional` and `bsoncxx::stdx::string_view`
 
 The bsoncxx library (and the mongocxx library built above it) makes heavy use of optional<T> and string_view types, but does not define its own version. Instead, a provider for these types is selected when running CMake. There are three options:
 
