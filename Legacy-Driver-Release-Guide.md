@@ -108,6 +108,7 @@ Within an hour, a regularly scheduled task will automatically deploy the new doc
 > Please feel free to post any questions to the [mongodb-user](https://groups.google.com/forum/#!forum/mongodb-user) mailing list. Bug reports should be filed against the [CXX](https://jira.mongodb.org/browse/CXX) project in the MongoDB JIRA.
 >
 > Thank you,
+>
 > The C++ Driver Team
 
 ## Create and Push the Next Version Commit
