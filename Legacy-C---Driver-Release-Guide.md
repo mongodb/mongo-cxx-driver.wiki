@@ -1,5 +1,3 @@
-# Legacy C++ Driver Release Guide
-
 If you're reading this, chances are you're about to issue a release for a new version of the legacy C++ driver.  Congratulations!
 
 ## Before Getting Started
@@ -83,49 +81,4 @@ Within an hour, a regularly scheduled task will automatically deploy the new doc
 
 * From the [versions administrative panel](https://jira.mongodb.org/plugins/servlet/project-config/CXX/versions), determine whether or not the version corresponding to the next release already exists.
 * If the version already exists, continue to the next step.
-* If the version does not exist, enter the new version's Name and Description at the prompt towards the top of the page.  Select the current date as the next version's start date, and pick a release date.  Typically, the legacy C++ driver is released only a small handful of times each year, so the release date for the new version should likely be at least a couple of months out (barring extraordinary circumstances).
-
-## Draft & Publish GitHub Release Notes
-
-* Visit the [GitHub releases page](https://github.com/mongodb/mongo-cxx-driver/releases).
-* Click "Draft a New Release".
-* Select `legacy-x.y.z` as the tag.  The page should indicate that this tag is recognized.
-* Enter "MongoDB Legacy C++ Driver x.y.z" as the release title.
-* Draft the release notes.  Typically, release notes have two sections:
-	* In the first section, describe in a few sentences what this release is all about.  Mention whether this is a major release or a minor patch release, and call out any notable tickets resolved and anything else that users may want to know about.
-	* In the second section, paste in a formatted list of tickets that were resolved in this release.  You can copy-paste this formatted list straight from JIRA's automatically-generated release notes, which you can find by clicking on the "Release Notes" link under the release version at the [project roadmap panel](https://jira.mongodb.org/browse/CXX/?selectedTab=com.atlassian.jira.jira-projects-plugin:roadmap-panel).
-* Select "Publish release".
-
-## Send Announcement Email
-
-* Draft an email to mongodb-announce@googlegroups.com announcing the release, with subject "Legacy C++ driver legacy-x.y.z released."
-* Use the below text as a template, and feel free to include any extra information that seems appropriate for an announcement email:
-
-> The C++ Driver Team is excited to announce the availability of the [legacy-x.y.z](https://github.com/mongodb/mongo-cxx-driver/releases/tag/legacy-x.y.z) release of the Legacy C++ Driver.
->
-> This is a stable release.  Please review the [release notes](https://github.com/mongodb/mongo-cxx-driver/releases/tag/legacy-x.y.z) for details on what has changed in this release. The legacy-x.y.z release is a recommended upgrade for all users of the LAST_RELEASE and older drivers.
-> 
-> You can obtain the driver source from GitHub, either under the [legacy-x.y.z](https://github.com/mongodb/mongo-cxx-driver/tree/legacy-x.y.z) tag or from the [releases page](https://github.com/mongodb/mongo-cxx-driver/releases). The legacy C++ driver is a source level distribution and does not offer a stable ABI across releases.
->
-> Please feel free to post any questions to the [mongodb-user](https://groups.google.com/forum/#!forum/mongodb-user) mailing list. Bug reports should be filed against the [CXX](https://jira.mongodb.org/browse/CXX) project in the MongoDB JIRA.
->
-> Thank you,
-> The C++ Driver Team
-
-## Create and Push the Next Version Commit
-
-* Change directories back to your clone of `mongo-cxx-driver`.  Edit the following files:
-	* `SConstruct`: change value of `mongoclientVersion` from `legacy-x.y.z` to `legacy-x.y.(z+1)-rc0-pre`.
-	* `etc/doxygen/config`: change value of `PROJECT_NUMBER` from `legacy-x.y.z` to `legacy-x.y.(z+1)-rc0-pre`.
-	* `README.md`: change both the link text and link address to refer to `legacy-x.y.z`.
-* Commit and push the next version commit, as follows:
-
-	```
-	git add SConstruct etc/doxygen/config README.md
-	git commit -m "post legacy-x.y.z"
-	git push origin legacy
-	```
-
-## Relax
-
-You're done!
+* If the version does not exist, enter the new version's Name and Description at the prompt towards the top of the page.  Select the current date as the next version's start date, and pick a release date.  Typically, the legacy C++ driver is released only a small handful of times each year, so the release date for the new version should likely be at least a couple of months out (barring extraordinary circum
