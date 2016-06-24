@@ -30,3 +30,7 @@
 ### Documentation
 
  - [API Documentation](http://api.mongodb.org/cxx/)
+
+### Release Guide
+
+ - [Legacy Driver Release Guide](Legacy Driver Release Guide)
