@@ -21,7 +21,7 @@ The bsoncxx library (and the mongocxx library built above it) makes heavy use of
 
  * MNMLSTC/core: Selected with `-DBSONCXX_POLY_USE_MNMLSTC`. This is the default on non-Windows platforms, and vendors a header only installation of MNMLSTC/core into the bsoncxx library installation.
  * Boost: Selected with `-DBSONCXX_POLY_USE_BOOST`. This is the default on Windows platforms, and is currently the only option if you are using MSVC, since MSVC cannot (currently?) compile MNMLSTC/core and does not offer the experimental namespaced versions of these types.
- * `std::experimental`: If your toolchain's standard library provides optional and string_view in the namespace `std::experimental` you can use those types by building with `-DBSONCXX_POLY_USE_STD_EXPERIMENTAL`. The implications of using experimental objects in your library should be clear. 
+ * `std::experimental`: If your toolchain's standard library provides optional and string_view in the namespace `std::experimental` you can use those types by building with `-DBSONCXX_POLY_USE_STD_EXPERIMENTAL`. The implications of using experimental types in your library should be clear. 
 
 Most users should be fine sticking with the default choice on their platform. However, if you have an existing application which already makes heavy use of one of the above libraries, it may make sense to build the C++ driver against the same library, so that the application and the MongoDB C++ driver share a common definition of `optional` and `string_view`.
 
@@ -31,7 +31,7 @@ Note that changing the backing library for the bsoncxx polyfills will result in 
 
  * Clone the repository, and check out the latest stable release
     - `git clone -b master https://github.com/mongodb/mongo-cxx-driver`
-    - `git checkout r3.0.0`
+    - `git checkout r3.0.1`
 
  * Build the driver. Note that if you installed the cdriver to a path that is automatically searched by `pkgconfig`, you can omit the `PKG_CONFIG_PATH` environment variable. If you don't have `pkgconfig`, you can explicitly set the path to the libbson and libmongoc install prefixes with the `-DLIBBSON_DIR` and `-DLIBMONGOC_DIR` CMake arguments.
    - `cd mongo-cxx-driver/build`
