@@ -12,6 +12,10 @@
 
 ## Legacy Docs
 
+### Legacy Home
+
+ - [Legacy Driver Home](Legacy-Driver-Home)
+
 ### Getting Started
 
  - [Download and Compile](Download-and-Compile-The-Legacy-Driver)
