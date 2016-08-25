@@ -8,6 +8,7 @@
 - [Library Thread Safety](Library-Thread-Safety)
 - [Versioning](C---Driver-Versioning-Scheme)
 - [API Documentation](http://mongodb.github.io/mongo-cxx-driver/)
+- [Testing](Testing-the-C--11-Driver)
 
 ## Legacy Docs
 
@@ -22,10 +23,6 @@
 
  - [Configuration (legacy)](Configuring the Legacy Driver)
  - [Configuration (26compat)](Configuring the 26compat Driver)
-
-### Testing
-
- - [Testing (C++11 Driver)](Testing-the-C--11-Driver)
 
 ### Documentation
 
