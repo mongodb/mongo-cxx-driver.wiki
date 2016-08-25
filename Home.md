@@ -3,6 +3,7 @@
 - [Quickstart Guide](Quickstart-Guide-(New-Driver))
 - [Library Thread Safety](Library-Thread-Safety) - A must read for anyone writing a multithreaded program with the library.
 - [Handling BSON](Handling-BSON-in-the-new-driver) - A primer on the types available in the new driver for creating and handling BSON documents.
+- [Testing](Testing-the-C--11-Driver)
 
 ### Maintainer Notes
 
@@ -22,10 +23,6 @@ The Legacy MongoDB C++ driver library includes a bson package that implements th
  - [Getting Started with the legacy C++ Driver](Tutorial)
  - [Legacy BSON Helper Functions](BSON Helper Functions)
  - [Breaking changes between 26compat and legacy](Breaking changes between 26compat and legacy)
-
-### Testing
- - [Testing the new driver](Testing-the-C--11-Driver)
- - [Testing the legacy driver](Testing)
 
 ### Documentation
  - [Legacy API Documentation](http://api.mongodb.org/cxx/)
