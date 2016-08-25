@@ -1,3 +1,5 @@
+Welcome to the MongoDB C++ Driver wiki.
+
 ## C++11 Driver Documentation
 
 - [Quickstart Guide](Quickstart-Guide-(New-Driver))
@@ -11,4 +13,4 @@
 
 ## Legacy Driver Documentation
 
-For legacy driver documentation, see the [Legacy Driver Home](Legacy-Driver-Home).
+For legacy driver documentation, see the [Legacy Driver Home](Legacy-Driver-Home).  New releases of the legacy driver are being made for bug fixes only, and all new development on the branch has ceased.  The C++11 driver should be preferred for new C++ projects that use MongoDB.
