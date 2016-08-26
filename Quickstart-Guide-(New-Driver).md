@@ -31,6 +31,7 @@ Note that changing the backing library for the bsoncxx polyfills will result in 
 
  * Clone the repository, and check out the latest stable release
     - `git clone -b master https://github.com/mongodb/mongo-cxx-driver`
+    - `cd mongo-cxx-driver`
     - `git checkout r3.0.1`
 
  * Build the driver. Note that if you installed the cdriver to a path that is automatically searched by `pkgconfig`, you can omit the `PKG_CONFIG_PATH` environment variable. If you don't have `pkgconfig`, you can explicitly set the path to the libbson and libmongoc install prefixes with the `-DLIBBSON_DIR` and `-DLIBMONGOC_DIR` CMake arguments.  **Note**: The example below will install the driver to `/usr/local` – you can change the `CMAKE_INSTALL_PREFIX` argument if you want it installed somewhere else.  **Also note**: the "`..`" at the end of the `cmake` line is required!
