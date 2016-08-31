@@ -19,7 +19,7 @@ Build the C driver according to [the section "Building From a Release Tarball" i
 
 The bsoncxx library (and the mongocxx library built above it) makes heavy use of optional<T> and string_view types, but does not define its own version. Instead, a provider for these types is selected when running CMake. There are three options:
 
- * MNMLSTC/core: Selected with `-DBSONCXX_POLY_USE_MNMLSTC`. This is the default on non-Windows platforms, and vendors a header only installation of MNMLSTC/core into the bsoncxx library installation.
+ * MNMLSTC/core: Selected with `-DBSONCXX_POLY_USE_MNMLSTC`. This is the default on non-Windows platforms, and vendors a header only installation of MNMLSTC/core into the bsoncxx library installation.  **NOTE**: this downloads MNMLSTC from the Internet; if you are firewalled, use Boost or `std::experimental` instead.
  * Boost: Selected with `-DBSONCXX_POLY_USE_BOOST`. This is the default on Windows platforms, and is currently the only option if you are using MSVC, since MSVC cannot (currently?) compile MNMLSTC/core and does not offer the experimental namespaced versions of these types.
  * `std::experimental`: If your toolchain's standard library provides optional and string_view in the namespace `std::experimental` you can use those types by building with `-DBSONCXX_POLY_USE_STD_EXPERIMENTAL`. The implications of using experimental types in your library should be clear. 
 
