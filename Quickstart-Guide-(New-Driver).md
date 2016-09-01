@@ -7,7 +7,7 @@ in a few short minutes.
 2. A modern compiler. We require Clang 3.5+, Apple Clang 5.1+, GCC 4.8.2+, or VC2015 Update 1+.
 3. CMake 3.2+. 
 4. The MongoDB C driver version 1.3.5+.
-5. On Windows, boost 1.56+.
+5. On Windows, boost 1.59+.
 
 ## Build and install the C driver
 
